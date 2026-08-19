@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ .Content }}
+<h2>Recent notes</h2>
+<ul class="postlist">
+{{ range first 10 (where .Site.RegularPages "Section" "notes").ByDate.Reverse }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+  </li>
+{{ else }}
+  <li><em>Nothing published yet.</em></li>
+{{ end }}
+</ul>
+{{ end }}

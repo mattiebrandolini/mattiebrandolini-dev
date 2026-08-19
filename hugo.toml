@@ -1,0 +1,27 @@
+baseURL = "https://mattiebrandolini.dev/"
+languageCode = "en-us"
+title = "Mattie Brandolini"
+enableRobotsTXT = true
+
+[params]
+  description = "Notes from building and running multi-agent systems."
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  noClasses = false
+  style = "github"
+
+[[menu.main]]
+  name = "Notes"
+  url = "/notes/"
+  weight = 1
+[[menu.main]]
+  name = "Tools"
+  url = "/tools/"
+  weight = 2
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 3

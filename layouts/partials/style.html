@@ -1,0 +1,54 @@
+<style>
+:root{
+  --ink:#16181d; --ink-soft:#5c626e; --rule:#e0e2e8; --bg:#fcfcfa; --accent:#8a3324;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#e6e6e3; --ink-soft:#9aa0ab; --rule:#2c3038; --bg:#14161a; --accent:#e0785f; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font: 17px/1.65 Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  padding: 0 1.25rem;
+}
+header.site, main, footer.site{max-width:44rem; margin:0 auto}
+header.site{
+  display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; align-items:baseline;
+  padding:2.2rem 0 1.4rem; border-bottom:1px solid var(--rule); margin-bottom:2.6rem;
+}
+.brand{font-weight:600; font-size:1.05rem; letter-spacing:-0.01em; margin-right:auto}
+header.site nav{display:flex; gap:1.1rem}
+header.site a{color:var(--ink); text-decoration:none}
+header.site nav a{font-size:.9rem; color:var(--ink-soft)}
+header.site nav a:hover, .brand:hover{color:var(--accent)}
+h1{font-size:1.9rem; line-height:1.2; letter-spacing:-0.02em; margin:0 0 .6rem; font-weight:600}
+h2{font-size:1.28rem; margin:2.4rem 0 .7rem; letter-spacing:-0.01em; font-weight:600}
+h3{font-size:1.06rem; margin:1.9rem 0 .5rem; font-weight:600}
+p,ul,ol{margin:0 0 1.15rem}
+a{color:var(--accent); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px}
+.meta{color:var(--ink-soft); font-size:.85rem; font-family:var(--mono); margin-bottom:1.8rem}
+.lede{font-size:1.1rem; color:var(--ink-soft)}
+code{font-family:var(--mono); font-size:.86em; background:color-mix(in srgb, var(--rule) 55%, transparent); padding:.12em .34em; border-radius:3px}
+pre{
+  font-family:var(--mono); font-size:.82rem; line-height:1.55; overflow-x:auto;
+  background:color-mix(in srgb, var(--rule) 35%, transparent);
+  padding:1rem 1.1rem; border-radius:6px; border:1px solid var(--rule); margin:0 0 1.5rem;
+}
+pre code{background:none; padding:0; font-size:inherit}
+blockquote{margin:0 0 1.2rem; padding-left:1.1rem; border-left:2px solid var(--rule); color:var(--ink-soft)}
+hr{border:0; border-top:1px solid var(--rule); margin:2.6rem 0}
+table{border-collapse:collapse; width:100%; font-size:.92rem; margin:0 0 1.5rem}
+th,td{text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--rule)}
+th{font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); font-weight:600}
+ul.postlist{list-style:none; padding:0; margin:1.4rem 0 0}
+ul.postlist li{padding:1.05rem 0; border-bottom:1px solid var(--rule)}
+ul.postlist a{font-size:1.08rem; text-decoration:none; font-weight:600; color:var(--ink)}
+ul.postlist a:hover{color:var(--accent)}
+ul.postlist time{display:block; font-family:var(--mono); font-size:.78rem; color:var(--ink-soft); margin-top:.2rem}
+ul.postlist p{margin:.5rem 0 0; color:var(--ink-soft); font-size:.95rem}
+footer.site{border-top:1px solid var(--rule); margin-top:4rem; padding:1.5rem 0 3rem}
+footer.site p{font-size:.85rem; color:var(--ink-soft); margin:0}
+article.post :is(h2,h3){scroll-margin-top:1rem}
+</style>
