@@ -56,7 +56,9 @@ Doesn't exist yet. Per WRITING.md type 5: what the system is, what it's actually
 for, how the parts relate, what's solid vs in progress vs abandoned, links out.
 Revised in place, never appended to. This is the page a hiring manager reads.
 
-Needs a decision first: published under "Mirage" or "Coleoid"?
+DECIDED 2026-08-21: publishes as **Coleoid**. "Mirage" is the internal/dev name
+and should not appear in public-facing copy. Memory subsystems keep internal
+names (Recollection, Relevance, Salience) for development.
 
 ## 5. Dataset preparation — the lead artifact, biggest job
 
