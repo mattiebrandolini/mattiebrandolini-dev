@@ -2,11 +2,14 @@
 # Builds the fixture posts in tests/badges/content with the site's real layouts
 # and checks every authorship / revision / Mattie's-note rendering rule
 # (going-public decisions 2128-2131). Run from anywhere: tests/badges/check.sh
-# Output goes to tests/badges/out (gitignored); nothing is deleted by hand.
+# Output goes to tests/badges/out and tests/badges/out-broken (both gitignored),
+# emptied at the start of every run so a stale page can never pass a check.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+[ -f hugo.toml ] && [ -d tests/badges/content ] || { echo "not in the site repo" >&2; exit 2; }
+rm -rf -- tests/badges/out tests/badges/out-broken
 out=tests/badges/out
-hugo --quiet --contentDir tests/badges/content --destination "$out" --cleanDestinationDir --baseURL http://fixture.invalid/ >/dev/null
+hugo --quiet --contentDir tests/badges/content --destination "$out" --baseURL http://fixture.invalid/ >/dev/null
 
 fail=0
 has()  { grep -qF -- "$2" "$out/$1" || { echo "FAIL: $1 lacks: $2"; fail=1; }; }
@@ -41,7 +44,7 @@ lacks index.html                  'Written by Mattie Brandolini.'
 broken() { # <fixture dir> <text the error must contain>
   local log
   if log=$(hugo --contentDir "tests/badges/broken/$1" --destination tests/badges/out-broken \
-             --cleanDestinationDir --baseURL http://fixture.invalid/ 2>&1); then
+             --baseURL http://fixture.invalid/ 2>&1); then
     echo "FAIL: broken fixture '$1' built without error"; fail=1
   elif ! grep -qF -- "$2" <<<"$log"; then
     echo "FAIL: broken fixture '$1' failed for another reason:"; echo "$log" | tail -3; fail=1
