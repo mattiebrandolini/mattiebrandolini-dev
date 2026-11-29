@@ -1,9 +1,33 @@
 {{ define "main" }}
 <article class="post">
   <h1>{{ .Title }}</h1>
-  {{ if ne .Section "" }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ with .Params.tags }} · {{ delimit . ", " }}{{ end }}</p>{{ end }}
+  {{ if ne .Section "" }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ with .Params.tags }} · {{ delimit . ", " }}{{ end }}</p>
+  {{ partial "authorship.html" . }}{{ end }}
+  {{ if eq .Section "coleoids-thoughts" }}<p class="segment-label">Coleoid's thoughts: Coleoid picked this topic and wrote it. It is not Mattie's voice.</p>{{ end }}
+  {{ with .Params.superseded_by }}<p class="revision-banner">A newer post replaces this one: {{ partial "revision-link.html" (dict "page" $ "ref" . "field" "superseded_by") }}.</p>{{ end }}
+  {{ with .Params.supersedes }}<p class="meta">This post replaces {{ partial "revision-link.html" (dict "page" $ "ref" . "field" "supersedes") }}.</p>{{ end }}
   {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  {{- /*
+    Mattie's note (dec 2129) is the structural last section of a Coleoid-written
+    post: a "## Mattie's note" heading and whatever follows it. It is lifted into
+    its own labelled block. An empty note (the drafter always leaves it empty)
+    is not shown at all.
+  */ -}}
+  {{- $c := string .Content -}}
+  {{- $head := `<h2 id="matties-note"[^>]*>.*?</h2>` -}}
+  {{- if findRE (printf `(?s)%s` $head) $c 1 }}
+  {{ replaceRE (printf `(?s)%s.*$` $head) "" $c | safeHTML }}
+    {{- with trim (replaceRE (printf `(?s)^.*?%s` $head) "" $c) " \n\t" }}
+  <aside class="matties-note" aria-labelledby="matties-note">
+    <h2 id="matties-note">Mattie's note</h2>
+    <p class="note-label">In her own words. Where it disagrees with the post above, the note is right.</p>
+    {{ . | safeHTML }}
+  </aside>
+    {{- end }}
+  {{- else }}
   {{ .Content }}
+  {{- end }}
+  {{ partial "revision-foot.html" . }}
   {{ with .Params.canonical }}<p class="meta">Originally published at <a href="{{ . }}">{{ . }}</a>.</p>{{ end }}
 </article>
 {{ end }}

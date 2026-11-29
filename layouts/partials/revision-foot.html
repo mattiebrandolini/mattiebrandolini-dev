@@ -1,0 +1,28 @@
+{{- /*
+  Dated correction and update lines at the foot of a post (dec 2130: revisions
+  never rewrite history silently). Frontmatter:
+    corrected:
+      - date: 2026-12-01
+        note: "What was wrong and what it says now."
+    updated:
+      - date: 2026-12-05
+        note: "What was added."
+  Each entry needs a date and a note, or the build fails.
+*/ -}}
+{{- $p := . -}}
+{{- $lines := slice -}}
+{{- range $kind := slice "corrected" "updated" -}}
+  {{- range (index $p.Params $kind) -}}
+    {{- if not (and .date .note) -}}
+      {{- errorf "%s: every %s entry needs a date and a note" $p.File.Path $kind -}}
+    {{- end -}}
+    {{- $lines = $lines | append (dict "kind" $kind "date" (time.AsTime .date) "note" .note) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $lines }}
+<footer class="revisions">
+  {{- range sort . "date" }}
+  <p><span class="rev-kind">{{ if eq .kind "corrected" }}Corrected{{ else }}Updated{{ end }}</span> <time datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "2 January 2006" }}</time>: {{ .note | markdownify }}</p>
+  {{- end }}
+</footer>
+{{- end -}}

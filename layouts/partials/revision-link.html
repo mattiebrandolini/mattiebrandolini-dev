@@ -1,0 +1,12 @@
+{{- /*
+  Resolves a supersedes / superseded_by reference (dec 2130) to a page.
+  Context: dict "page" <page> "ref" <path> "field" <name>.
+  A reference that does not resolve FAILS THE BUILD: a revision link must never
+  point nowhere, and a silent drop would hide a revision.
+*/ -}}
+{{- $target := site.GetPage .ref -}}
+{{- if not $target -}}
+  {{- errorf "%s: %s %q does not resolve to a page" .page.File.Path .field .ref -}}
+{{- end -}}
+<a href="{{ $target.RelPermalink }}">{{ $target.Title }}</a>
+{{- /* trailing whitespace trimmed */ -}}
