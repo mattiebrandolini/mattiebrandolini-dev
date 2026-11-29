@@ -27,6 +27,7 @@ has   index.html                  'Written by Claude · reviewed by Mattie'
 lacks notes/pending/index.html    'id="matties-note"'
 has   notes/reviewed/index.html   '<aside class="matties-note"'
 has   notes/reviewed/index.html   'FIXTURE-NOTE-TEXT'
+lacks notes/comment-only/index.html '<aside class="matties-note"'
 lacks notes/reviewed/index.html   '<h2 id="matties-note">Mattie&rsquo;s note</h2>'
 
 # Revisions never rewrite history silently.
@@ -52,6 +53,8 @@ broken() { # <fixture dir> <text the error must contain>
 }
 broken dangling 'supersedes "/notes/does-not-exist" does not resolve to a page'
 broken undated  'every corrected entry needs a date and a note'
+broken note-not-last  "the Mattie's note section must be the last section of the post"
+broken other-reviewer 'reviewed_by must be Mattie or absent, got "Coleoid"'
 
 if [ "$fail" -ne 0 ]; then exit 1; fi
 echo "badges: all checks passed"

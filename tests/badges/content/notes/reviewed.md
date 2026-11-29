@@ -20,3 +20,5 @@ Body text.
 ## Mattie's note
 
 FIXTURE-NOTE-TEXT: I disagree with the second paragraph.
+
+<!-- an HTML comment inside her note is kept out of the emptiness test -->

@@ -17,11 +17,19 @@
   {{- $head := `<h2 id="matties-note"[^>]*>.*?</h2>` -}}
   {{- if findRE (printf `(?s)%s` $head) $c 1 }}
   {{ replaceRE (printf `(?s)%s.*$` $head) "" $c | safeHTML }}
-    {{- with trim (replaceRE (printf `(?s)^.*?%s` $head) "" $c) " \n\t" }}
+    {{- $note := trim (replaceRE (printf `(?s)^.*?%s` $head) "" $c) " \n\t" -}}
+    {{- /* Anything after the note heading is shown as her words, so the note
+           must be the LAST section: a later h1/h2 fails the build rather than
+           putting Claude's text inside her block. */ -}}
+    {{- if findRE `<h[12][ >]` $note 1 -}}
+      {{- errorf "%s: the Mattie's note section must be the last section of the post" .File.Path -}}
+    {{- end -}}
+    {{- /* An empty note, or one holding only HTML comments, is not shown. */ -}}
+    {{- with trim (replaceRE `(?s)<!--.*?-->` "" $note) " \n\t" }}
   <aside class="matties-note" aria-labelledby="matties-note">
     <h2 id="matties-note">Mattie's note</h2>
     <p class="note-label">In her own words. Where it disagrees with the post above, the note is right.</p>
-    {{ . | safeHTML }}
+    {{ $note | safeHTML }}
   </aside>
     {{- end }}
   {{- else }}
