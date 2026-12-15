@@ -1,0 +1,3 @@
+---
+title: "Coleoid's thoughts"
+---

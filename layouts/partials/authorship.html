@@ -1,0 +1,41 @@
+{{- /*
+  Authorship badge (going-public dec 2128, 9243). Renders who wrote a post and
+  whether Mattie has reviewed it, from frontmatter:
+    authorship: tier-1 .. tier-5   (the five-tier scale)
+    reviewed_by: Mattie            (set only after her confirm; nothing else is accepted)
+    panel_reviewed: true           (published after the evidence panel, dec 13093, without her review)
+  It fails toward the honest label: no reviewed_by on a Claude-written post reads
+  "reported by Coleoid, review pending", and a missing or unknown tier reads
+  "authorship not stated". It never guesses a better label.
+*/ -}}
+{{- $p := . -}}
+{{- $tier := lower (printf "%v" (or $p.Params.authorship "")) -}}
+{{- $writers := dict
+    "tier-1" "Written by Mattie"
+    "tier-2" "Written by Mattie, with review"
+    "tier-3" "Written by Claude, directed by Mattie"
+    "tier-4" "Written by Claude"
+    "tier-5" "Written by Claude" -}}
+{{- $who := index $writers $tier -}}
+{{- $reviewer := trim (printf "%v" (or $p.Params.reviewed_by "")) " " -}}
+{{- $review := "" -}}
+{{- if $reviewer -}}
+  {{- /* Only Mattie's review counts, and it is set only after her confirm. Any
+         other value fails the build instead of rendering a review badge. */ -}}
+  {{- if ne (lower $reviewer) "mattie" -}}
+    {{- errorf "%s: reviewed_by must be Mattie or absent, got %q" $p.File.Path $reviewer -}}
+  {{- end -}}
+  {{- $review = "reviewed by Mattie" -}}
+{{- else if and (in (slice "tier-3" "tier-4" "tier-5") $tier) (eq (printf "%v" $p.Params.panel_reviewed) "true") -}}
+  {{- /* Published without Mattie's review after Coleoid's independent evidence
+         panel (going-public dec 13093). Says exactly that, never more. */ -}}
+  {{- $review = "checked by an independent review panel · not yet reviewed by Mattie" -}}
+{{- else if in (slice "tier-3" "tier-4" "tier-5") $tier -}}
+  {{- $review = "reported by Coleoid, review pending" -}}
+{{- else if eq $tier "tier-2" -}}
+  {{- $review = "review pending" -}}
+{{- end -}}
+<p class="authorship{{ if not $who }} unstated{{ end }}{{ if and $review (not $reviewer) }} pending{{ end }}" data-tier="{{ $tier | default "none" }}">
+  {{- if $who }}{{ $who }}{{ else }}Authorship not stated{{ end -}}
+  {{- with $review }} · {{ . }}{{ end -}}
+</p>

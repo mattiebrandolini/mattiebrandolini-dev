@@ -2,3 +2,5 @@ public/
 resources/
 .hugo_build.lock
 .DS_Store
+tests/badges/out/
+tests/badges/out-broken/
