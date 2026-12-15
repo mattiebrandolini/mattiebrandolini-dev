@@ -3,6 +3,7 @@
   whether Mattie has reviewed it, from frontmatter:
     authorship: tier-1 .. tier-5   (the five-tier scale)
     reviewed_by: Mattie            (set only after her confirm; nothing else is accepted)
+    panel_reviewed: true           (published after the evidence panel, dec 13093, without her review)
   It fails toward the honest label: no reviewed_by on a Claude-written post reads
   "reported by Coleoid, review pending", and a missing or unknown tier reads
   "authorship not stated". It never guesses a better label.
@@ -25,6 +26,10 @@
     {{- errorf "%s: reviewed_by must be Mattie or absent, got %q" $p.File.Path $reviewer -}}
   {{- end -}}
   {{- $review = "reviewed by Mattie" -}}
+{{- else if and (in (slice "tier-3" "tier-4" "tier-5") $tier) (eq (printf "%v" $p.Params.panel_reviewed) "true") -}}
+  {{- /* Published without Mattie's review after Coleoid's independent evidence
+         panel (going-public dec 13093). Says exactly that, never more. */ -}}
+  {{- $review = "checked by an independent review panel · not yet reviewed by Mattie" -}}
 {{- else if in (slice "tier-3" "tier-4" "tier-5") $tier -}}
   {{- $review = "reported by Coleoid, review pending" -}}
 {{- else if eq $tier "tier-2" -}}

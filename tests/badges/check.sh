@@ -18,6 +18,8 @@ lacks(){ ! grep -qF -- "$2" "$out/$1" || { echo "FAIL: $1 has: $2"; fail=1; }; }
 # Badges: honest label, fail toward "pending" / "not stated".
 has   notes/pending/index.html    'Written by Claude · reported by Coleoid, review pending'
 has   notes/reviewed/index.html   'Written by Claude · reviewed by Mattie'
+has   notes/panel/index.html      'Written by Claude · checked by an independent review panel · not yet reviewed by Mattie'
+lacks notes/panel/index.html    'review pending'
 has   notes/old/index.html        '>Written by Mattie</p>'
 has   notes/unlabelled/index.html 'Authorship not stated'
 has   notes/index.html            'Written by Claude · reported by Coleoid, review pending'
