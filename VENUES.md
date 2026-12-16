@@ -18,10 +18,17 @@ Four layers. They stack — the same work can land on several.
 - **JOSS** (Journal of Open Source Software). Diamond open access — free to read,
   free to publish. Peer review covers BOTH the paper and the software. CrossRef
   DOI on acceptance. ISSN 2475-9066.
-  GATE: needs 6 months of PUBLIC development history before submission —
-  releases, public issues, PRs, and contribution/engagement from people beyond
-  the original author. Paper is 250-1000 words and must describe the software,
-  not research results obtained with it.
+  GATE: needs more than 6 months of PUBLIC development history before
+  submission, with active development across that period (they check commit
+  distribution) and evidence of releases, public issues and pull requests.
+  Outside contributors are "especially welcome, though not essential": a
+  single-author project can pass, but it needs SOME evidence of community
+  engagement, external use or collaborative input, and a solo project with
+  none is rated not acceptable. Solo projects also need tests/CI, docs, a
+  CONTRIBUTING file and stated support expectations. Paper is 750-1750 words,
+  must describe the software and its research applications, and must not
+  focus on research results obtained with it. (Checked against
+  joss.readthedocs.io submitting, review-criteria and paper pages, 2026-12-16.)
   CONSEQUENCE: the six-month clock starts when a repo goes public. Publishing
   mirage-account now is what makes a JOSS submission possible later.
 
