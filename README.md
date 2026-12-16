@@ -22,3 +22,13 @@ hugo new notes/some-slug.md
 
 Front matter supports `summary` (shown in listings) and `canonical`
 (set when the piece was published elsewhere first).
+
+## License
+
+Two licenses, because this repo holds two kinds of thing:
+
+- **Code** (Hugo layouts, config, and any utilities here) — Apache License 2.0.
+  See `LICENSE` and `NOTICE`.
+- **Written content** (everything under `content/`) — Creative Commons
+  Attribution 4.0 (CC BY 4.0): <https://creativecommons.org/licenses/by/4.0/>.
+  Reuse and quote freely, with attribution.

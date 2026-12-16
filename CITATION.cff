@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you reference this work, please cite it as below."
+title: "mattiebrandolini.dev — notes from building and running multi-agent systems"
+abstract: "Operational writing and tools from building and running multi-agent systems against real work: postmortems, measurements, design notes, and utilities."
+authors:
+  - family-names: Brandolini
+    given-names: Mattie
+  - name: "Coleoid (posts written by Claude, an Anthropic model, inside Mattie Brandolini's agent system)"
+type: software
+repository-code: "https://github.com/mattiebrandolini/mattiebrandolini-dev"
+url: "https://mattiebrandolini.dev"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
