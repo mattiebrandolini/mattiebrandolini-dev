@@ -25,3 +25,7 @@ enableRobotsTXT = true
   name = "About"
   url = "/about/"
   weight = 3
+[[menu.main]]
+  name = "Coleoid"
+  url = "/notes/what-coleoid-is-a-working-overview-of-an-agent-system-orchestrated-from-one/"
+  weight = 4
