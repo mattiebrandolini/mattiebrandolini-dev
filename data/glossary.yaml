@@ -1,0 +1,97 @@
+# The site glossary: one source for the glossary page and the {{< term >}} tooltips
+# (going-public decisions 13707, 13708, 13709).
+#
+# Each entry:
+#   term:       the field's standard term. It is the main term, and its anchor on
+#               /glossary/ is the term run through Hugo's anchorize.
+#   ours:       our coined name, if any (introduced once, as ours).
+#   definition: one plain sentence, true to the record.
+#   cite:       optional URL to prior work.
+#   origin:     background | invented-then-found | no-field-name | collision-avoidance
+#               (leave it out when the record does not say; the page shows "not recorded")
+#
+# The term shortcode looks an entry up by `term` or by `ours`, case-insensitively.
+# Never add an entry for closed product work or a private name; the publishing
+# rules decide the rest.
+
+- term: context compaction
+  ours: furl
+  definition: >-
+    Summarising a long-running agent session's context window in place, so the
+    same session keeps going with room to work; we call the restore step after
+    it "unfurl".
+  cite: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  origin: collision-avoidance
+
+- term: session checkpointing
+  ours: port call
+  definition: >-
+    The whole cycle a long session goes through to keep running: hand what it
+    is carrying back to the shared records, compact its context, then restore
+    and carry on as the same session.
+  cite: https://en.wikipedia.org/wiki/Application_checkpointing
+  origin: collision-avoidance
+
+- term: state handoff
+  ours: trophallaxis
+  definition: >-
+    Passing what an agent session has learned and is carrying to the shared
+    records or to a successor, so the work survives the session ending or
+    compacting.
+  origin: background
+
+- term: egress filtering
+  ours: the never-leave list
+  definition: >-
+    Checking what leaves a system and blocking data that should not leave it;
+    data loss prevention tools apply this to content, such as known private
+    identifiers in outgoing messages or commands.
+  cite: https://en.wikipedia.org/wiki/Data_loss_prevention_software
+
+- term: message authentication
+  ours: signed orders
+  definition: >-
+    Checking that a message came from the sender it claims and was not changed
+    on the way, usually with a cryptographic signature or a message
+    authentication code.
+  cite: https://www.rfc-editor.org/rfc/rfc2104
+
+- term: least privilege
+  ours: per-chain grants
+  definition: >-
+    Giving each part of a system only the access its job needs, and no more.
+  cite: https://en.wikipedia.org/wiki/Principle_of_least_privilege
+
+- term: mutation testing
+  ours: mutation of attacks
+  definition: >-
+    Deliberately introducing small changes (mutants) into code or inputs and
+    checking that the tests or guards catch each one, since a check that still
+    passes against a mutant cannot tell the right behaviour from the bug.
+  cite: https://en.wikipedia.org/wiki/Mutation_testing
+
+- term: cost-benefit analysis
+  ours: the energy budget
+  definition: >-
+    Weighing what each standing part of a system costs against what it buys,
+    framed the way biology treats an organism's traits as life-history
+    trade-offs drawn from a limited energy budget.
+  cite: https://en.wikipedia.org/wiki/Life_history_theory
+  origin: background
+
+- term: prompt caching
+  definition: >-
+    A model provider keeping the processed start of a prompt for a while so
+    later calls can reuse it cheaply; the cache is warm while that copy is
+    held, and cold once it has expired and the next call must write it again
+    at a higher price.
+  cite: https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching
+
+- term: multi-agent system
+  ours: Coleoid
+  definition: >-
+    A system in which several AI agent sessions with set roles work on shared
+    tasks, coordinated by an orchestrating layer; Coleoid is our name for the
+    whole of ours, including its records, memory and checks.
+  cite: https://www.anthropic.com/research/building-effective-agents
+  origin: background

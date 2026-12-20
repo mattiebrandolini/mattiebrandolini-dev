@@ -1,0 +1,17 @@
+{{- /*
+  Finds one entry in data/glossary.yaml by its standard term or by our name,
+  ignoring case. Returns the entry, or fails the build naming the page, so a
+  term with no glossary entry can never render as a dead link.
+  Call: partial "glossary-lookup.html" (dict "key" "context compaction" "page" .Page)
+*/ -}}
+{{- $key := lower (trim .key " ") -}}
+{{- $found := false -}}
+{{- range site.Data.glossary -}}
+  {{- if and (not $found) (or (eq (lower .term) $key) (eq (lower (.ours | default "")) $key)) -}}
+    {{- $found = . -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $found -}}
+  {{- errorf "%s: no glossary entry for term %q (add it to data/glossary.yaml)" .page.File.Path .key -}}
+{{- end -}}
+{{- return $found -}}

@@ -1,0 +1,16 @@
+{{- /*
+  {{< term "context compaction" >}} or {{< term "furl" "furled" >}}
+  Renders a term as a link to its /glossary/ entry, with a CSS-only tooltip
+  (going-public dec 13708). The tooltip shows on hover and on keyboard focus;
+  the link is focusable and points at the tooltip with aria-describedby, so a
+  screen reader announces the definition. Touch and screen-reader users can
+  also follow the link to the full entry. No title attribute, no JavaScript.
+  Arg 0 looks the entry up by standard term or our name; arg 1, if given, is
+  the text shown (defaults to arg 0).
+*/ -}}
+{{- $key := .Get 0 -}}
+{{- $e := partial "glossary-lookup.html" (dict "key" $key "page" .Page) -}}
+{{- $anchor := anchorize $e.term -}}
+{{- $tip := printf "term-tip-%s-%d" $anchor .Ordinal -}}
+<span class="term"><a class="term-link" href="{{ "glossary/" | relURL }}#{{ $anchor }}" tabindex="0" aria-describedby="{{ $tip }}">{{ .Get 1 | default $key }}</a><span class="term-tip" role="tooltip" id="{{ $tip }}"><strong>{{ $e.term }}</strong>: {{ $e.definition }}{{ with $e.ours }} Our name: {{ . }}.{{ end }}</span></span>
+{{- /* no trailing newline: the term sits inside a sentence */ -}}

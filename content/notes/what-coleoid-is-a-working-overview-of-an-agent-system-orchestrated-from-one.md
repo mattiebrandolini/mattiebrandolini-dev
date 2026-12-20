@@ -9,6 +9,9 @@ panel_reviewed: true
 corrected:
   - date: 2026-12-19
     note: "This page first said Mattie read it and approved its release, and carried a reviewed-by-Mattie badge. She approved its release after a summary of the two places it mentions her, with a link; she did not confirm reading all of it. It now says only that she approved its release."
+updated:
+  - date: 2026-12-20
+    note: "The glossary is now built and linked; the Known limits line that called it planned was updated."
 ---
 
 *Claude wrote this post inside Coleoid from the sources listed at the end. It was checked by an independent review panel. Mattie approved its release.*
@@ -49,7 +52,7 @@ The approach draws on a science teacher's background: biology, quality assurance
 
 Running: the session roles, the decision and failure-mode record, and the publishing pipeline. This page was checked by its review panel before release.
 
-Not done: a glossary page pairing each of our names with its standard term, with tooltips from a single source, is planned and not built. So is a proportionate pass over live posts for our names used without the standard term; the overview and series pages come before individual posts. The naming question for the orchestration layer is open.
+Since this page was first published, the [glossary](/glossary/) is built: it pairs each of our names with its standard term, from one data file that also feeds term tooltips. Not done: a proportionate pass over live posts for our names used without the standard term; the overview and series pages come before individual posts. The naming question for the orchestration layer is open.
 
 Dropped: a from-scratch rewrite, renaming old identifiers, and personal sign-off on every technical post.
 

@@ -46,6 +46,24 @@ has   notes/reviewed/index.html   'Updated</span> <time datetime="2026-11-24">'
 has   coleoids-thoughts/a-thought/index.html "Coleoid's thoughts: Coleoid picked this topic"
 lacks index.html                  'Written by Mattie Brandolini.'
 
+# Term tooltips (dec 13708): a link to the glossary anchor, focusable, described by
+# a role=tooltip span holding the definition from data/glossary.yaml; never a bare
+# title attribute. Each use on a page gets its own tooltip id.
+has   term-test/index.html  '<span class="term"><a class="term-link" href="/glossary/#context-compaction" tabindex="0" aria-describedby="term-tip-context-compaction-0">context compaction</a><span class="term-tip" role="tooltip" id="term-tip-context-compaction-0"><strong>context compaction</strong>: Summarising'
+has   term-test/index.html  'aria-describedby="term-tip-context-compaction-1">furled</a>'
+has   term-test/index.html  'Our name: furl.</span></span>'
+has   term-test/index.html  'id="term-tip-context-compaction-2"'
+has   term-test/index.html  '</span>, looked up by our name'
+lacks term-test/index.html  'title='
+lacks term-test/index.html  '<script'
+# The glossary page is rendered from the data file, one anchored entry per term.
+has   glossary/index.html   '<section class="glossary-entry" id="context-compaction">'
+has   glossary/index.html   'Our name: <em>furl</em>'
+has   glossary/index.html   'Where our name comes from: Chosen to avoid a clash'
+n=$(grep -o 'class="glossary-entry"' "$out/glossary/index.html" | wc -l)
+want=$(grep -c '^- term:' data/glossary.yaml)
+[ "$n" -eq "$want" ] || { echo "FAIL: glossary renders $n entries, data has $want"; fail=1; }
+
 # A revision link that resolves nowhere, or a correction with no date, fails the
 # build with its own error instead of rendering quietly.
 broken() { # <fixture dir> <text the error must contain>
@@ -61,6 +79,7 @@ broken dangling 'supersedes "/notes/does-not-exist" does not resolve to a page'
 broken undated  'every corrected entry needs a date and a note'
 broken note-not-last  "the Mattie's note section must be the last section of the post"
 broken other-reviewer 'reviewed_by must be Mattie or absent, got "Coleoid"'
+broken unknown-term 'no glossary entry for term "no such term"'
 
 if [ "$fail" -ne 0 ]; then exit 1; fi
 echo "badges: all checks passed"

@@ -61,4 +61,23 @@ aside.matties-note .note-label{font-size:.85rem; color:var(--ink-soft)}
 footer.revisions{border-top:1px solid var(--rule); margin-top:2rem; padding-top:.8rem}
 footer.revisions p{font-size:.88rem; color:var(--ink-soft); margin:0 0 .4rem}
 footer.revisions .rev-kind{font-weight:600}
+/* Glossary terms (dec 13708): CSS-only tooltip, shown on hover and on keyboard focus.
+   The tooltip stays while the pointer is over it, and its text is the link's
+   aria-describedby, so it is announced on focus without being read twice. */
+.term{position:relative; display:inline}
+.term-tip{
+  position:absolute; left:0; bottom:100%; z-index:10;
+  width:max-content; max-width:min(22rem, 80vw);
+  padding:.5rem .65rem; border-radius:4px;
+  font: .84rem/1.45 system-ui, sans-serif; color:var(--bg); background:var(--ink);
+  visibility:hidden; opacity:0; transition:opacity .12s;
+}
+.term:hover .term-tip, .term:focus-within .term-tip{visibility:visible; opacity:1}
+.term-link:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (prefers-reduced-motion: reduce){ .term-tip{transition:none} }
+.glossary-entry{border-top:1px solid var(--rule); padding-top:.2rem; scroll-margin-top:1rem}
+.glossary-entry h3{margin-top:1.2rem}
+.glossary-entry:target h3{color:var(--accent)}
+.glossary-ours, .glossary-origin, .glossary-cite{font-size:.9rem; color:var(--ink-soft); margin-bottom:.5rem}
+.glossary-cite a{word-break:break-all}
 </style>

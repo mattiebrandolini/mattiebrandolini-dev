@@ -1,0 +1,36 @@
+{{- /*
+  {{< glossary >}}: every entry in data/glossary.yaml, sorted by standard term.
+  The page text around it is hand-written; the entries are never hand-copied.
+  Each entry's id is its anchorized standard term, which is what {{< term >}}
+  links to.
+*/ -}}
+{{- $origins := dict
+  "background" "From Mattie's background, mostly biology."
+  "invented-then-found" "We named it first, then found the field already had a term."
+  "no-field-name" "No field term fits our specific mechanism."
+  "collision-avoidance" "Chosen to avoid a clash with a word that already meant something else, to us or to the model's harness."
+-}}
+<div class="glossary">
+{{- range sort site.Data.glossary "term" }}
+  {{- $e := . }}
+  {{- if not (and .term .definition) }}{{ errorf "data/glossary.yaml: every entry needs term and definition (entry %q)" (.term | default "?") }}{{ end }}
+  {{- $origin := "" }}
+  {{- with .origin }}
+    {{- $origin = index $origins . }}
+    {{- if not $origin }}{{ errorf "data/glossary.yaml: entry %q has origin %q; use background, invented-then-found, no-field-name or collision-avoidance, or leave it out if not recorded" $e.term . }}{{ end }}
+  {{- end }}
+<section class="glossary-entry" id="{{ anchorize .term }}">
+  <h3>{{ .term }}</h3>
+  {{- with .ours }}
+  <p class="glossary-ours">Our name: <em>{{ . }}</em></p>
+  {{- end }}
+  <p>{{ .definition }}</p>
+  {{- if .ours }}
+  <p class="glossary-origin">Where our name comes from: {{ $origin | default "not recorded." }}</p>
+  {{- end }}
+  {{- with .cite }}
+  <p class="glossary-cite">Prior work: <a href="{{ . }}">{{ . }}</a></p>
+  {{- end }}
+</section>
+{{- end }}
+</div>
