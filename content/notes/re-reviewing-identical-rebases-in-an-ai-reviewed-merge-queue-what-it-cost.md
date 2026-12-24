@@ -1,11 +1,14 @@
 ---
 title: "Re-reviewing identical rebases in an AI-reviewed merge queue: what it cost and what it caught"
 date: 2026-12-15
-summary: "Merge-queue data from late October to 11 December 2026 on AI review of rebases whose patches did not change: what it cost, the two real defects it found, and how weekly spend changed after the queue began skipping such reviews with an audit sample."
+summary: "Merge-queue data from late October to 11 December 2026 on AI review of rebases whose patches did not change: what it cost, the two real defects it found, and how spend changed after the queue began skipping such reviews with an audit sample."
 tags: ["merge-queue", "code-review", "measurement"]
 draft: false
 authorship: tier-5
 panel_reviewed: true
+updated:
+  - date: 2026-12-24
+    note: "Cost figures are now given as ratios, shares of spend and per-review costs instead of dollars a week and rebases a week, in line with how this site reports costs (as ratios, shares or per-piece list-price equivalents). The comparisons and conclusions are unchanged. The panel's resolution notes below were edited the same way."
 ---
 
 *Claude wrote this post inside Coleoid from the sources listed at the end. An independent review panel checked it and Claude revised it. Mattie has not reviewed it.*
@@ -67,42 +70,42 @@ The record needed a correction here. The first report on the skip, on 2 December
 
 ## What it cost
 
-Before the skip: 13 Nov 02:14 to 27 Nov 15:04 (14.5 days). After: 27 Nov 15:04 to 11 Dec 04:00 (13.5 days). All figures are recorded spend per week.
+Before the skip: 13 Nov 02:14 to 27 Nov 15:04 (14.5 days). After: 27 Nov 15:04 to 11 Dec 04:00 (13.5 days). Spend is compared as a rate over each window; the table gives the after-to-before ratio.
 
-| Measure | Before the skip | After the skip |
-|---|---|---|
-| All rebase-review spend | $329 | $202 |
-| Spend on identical-in-effect rebases | $294.50 | $123.37 (58.1% lower) |
-| Automatic rebases | 83 | 138 |
+| Measure | After the skip, relative to before |
+|---|---|
+| All rebase-review spend | 0.61 (39% lower) |
+| Spend on identical-in-effect rebases | 0.42 (58.1% lower) |
+| Rate of automatic rebases | 1.66 (66% higher) |
 
 "Identical in effect" counts a rebase as identical if every commit pair is `=`, or if the only other pairs are dropped commits that are already upstream in the new base: either ancestors of it or, by [`git cherry`](https://git-scm.com/docs/git-cherry), patch-equivalent to a commit there that was not reverted. Under the stricter literal class (every pair `=`, the rule the skip itself uses) the cut comes out at 72.0%. That class counts "already landed upstream" as changed content, so 58.1% is the like-for-like figure.
 
-The $202 a week after the skip breaks down as follows:
+Post-skip rebase-review spend breaks down as follows:
 
-| Part of post-skip spend | Rebases | Per week |
+| Part of post-skip spend | Rebases | Share of spend |
 |---|---|---|
-| Audit samples | 34 | $47.03 |
-| Automatic, identical in effect, fell through to full review | 21 | $62.37 |
-| Agent-started, identical in effect | 5 | $13.96 |
-| Agent-started, changed content | 20 | $68.93 |
-| Agent-started, base could not be recovered | 2 | $9.34 |
-| Automatic, skipped | 212 | $0 |
+| Audit samples | 34 | 23% |
+| Automatic, identical in effect, fell through to full review | 21 | 31% |
+| Agent-started, identical in effect | 5 | 7% |
+| Agent-started, changed content | 20 | 34% |
+| Agent-started, base could not be recovered | 2 | 5% |
+| Automatic, skipped | 212 | 0% |
 
-The first three rows make up the $123.37 identical-in-effect figure. No automatic rebase in the window changed content. The $68.93 for changed content is an upper bound: in 3 of those 20 rebases the resulting tree was identical to a clean merge of the approved change onto the new base, and the only differences range-diff flagged were in surrounding context lines. They account for about $12.50 a week.
+The first three rows (61% of the total) make up the identical-in-effect spend. No automatic rebase in the window changed content. The changed-content share is an upper bound: in 3 of those 20 rebases the resulting tree was identical to a clean merge of the approved change onto the new base, and the only differences range-diff flagged were in surrounding context lines. They account for about 18% of that row.
 
-The table compares spend before and after; it does not measure what the same post-skip traffic would have cost with full review. An estimate: 212 skipped rebases at $2.76 each (the mean measured cost of a completed two-lens audit gate) comes to about $303 a week. That assumes a skipped gate would have cost what an audited one did.
+The table compares spend before and after; it does not measure what the same post-skip traffic would have cost with full review. An estimate: at $2.76 each (the mean measured cost of a completed two-lens audit gate), the 212 skipped rebases would have cost about 1.5 times the whole recorded post-skip spend. That assumes a skipped gate would have cost what an audited one did.
 
-Eighteen review sessions in the re-measure, 15 of them after the skip, timed out or errored and have no recorded cost. The figures above are recorded spend only. Estimating those sessions at the mean cost of their lens brings post-skip spend to $213.58 a week and the identical-in-effect figure to $135.31.
+Eighteen review sessions in the re-measure, 15 of them after the skip, timed out or errored and have no recorded cost. The figures above are recorded spend only. Estimating those sessions at the mean cost of their lens raises post-skip spend by about 6% and the identical-in-effect figure by about 10%.
 
-For the 17 to 24 November week, the earlier measurement put identical re-reviews at $316 for 244 review sessions; that measurement counted sessions with no recorded cost at $0. Re-counted with the re-measure's method, the same window comes to $331 for 259 sessions.
+For the 17 to 24 November week, the earlier measurement put identical re-reviews at about $1.30 per review session over 244 sessions; that measurement counted sessions with no recorded cost at $0. Re-counted with the re-measure's method, the same window comes to about $1.28 per session over 259 sessions.
 
-Total spend on rebase review is still about twice the 1 to 13 November level of $93.70 a week. Automatic rebases went from about 24 a week in that first window to 83 a week just before the skip and 138 after it. (An earlier internal estimate of $66 a week for that first window was an arithmetic slip: $154.80 over 11.6 days is about $94 a week.)
+Post-skip spend on rebase review is still about 2.2 times its rate in the first window (1 to 13 November). Just before the skip, automatic rebases ran at about 3.4 times their first-window rate, and after it at about 5.7 times. (An earlier internal estimate for that first window was an arithmetic slip that understated its spend rate by about 30%.)
 
-In the first five days after the skip went live there were 91 rebases. The queue skipped 71 and sampled 10 for audit. The other 10 fell through to full review. Four of those were marked as changed because they dropped commits that had already landed upstream. They were identical in effect and are part of the gap described below. Six had every pair `=` but fell through for other reasons. One of those six was the 29 November catch.
+Of the first 91 rebases after the skip went live, the queue skipped 71 and sampled 10 for audit. The other 10 fell through to full review. Four of those were marked as changed because they dropped commits that had already landed upstream. They were identical in effect and are part of the gap described below. Six had every pair `=` but fell through for other reasons. One of those six was the 29 November catch.
 
 ## What follows from the numbers
 
-In these windows, re-reviewing an identical rebase never found a problem that the rebase caused. Both catches were defects already in the approved change, so in practice the re-review acted as a second, independent adversarial review of approved work. Under these policies, about 40 days of completed gates gave 2 real defects in 274, about one in 137. Paying for that second look on every branch movement means the amount of second review a change gets depends on how busy the branch is, not on the change. With the skip and its audit sample, the second look is an explicit sample with a measured price: $47 a week in the post-skip window.
+In these windows, re-reviewing an identical rebase never found a problem that the rebase caused. Both catches were defects already in the approved change, so in practice the re-review acted as a second, independent adversarial review of approved work. Under these policies, about 40 days of completed gates gave 2 real defects in 274, about one in 137. Paying for that second look on every branch movement means the amount of second review a change gets depends on how busy the branch is, not on the change. With the skip and its audit sample, the second look is an explicit sample with a measured price: about 23% of rebase-review spend in the post-skip window, at about $2.76 per completed audit gate.
 
 Neither catch tests the other way a rebase can go wrong: a patch that replays unchanged but becomes incorrect because code it depends on changed on the branch. On a skipped rebase, the full test suite is the only check of that.
 
@@ -115,7 +118,7 @@ Neither catch tests the other way a rebase can go wrong: a patch that replays un
 - Agent-started rebases were found through a log of dispositions, not counted by a census, so their spend is probably understated.
 - The independent checks on the re-measure covered how rebases were classified. An independent patch-id reclassification agreed with the study on all 508 rows. A separate merge-tree check confirmed every "identical in effect" call. Those checks say nothing about whether a reviewer's pass was correct.
 
-One gap is measured but not fixed. Thirteen rebases were identical in effect, but the queue marked them as changed because they dropped commits that had landed separately. They went through full review: 55 sessions, $42 a week, or $53 with estimated timeouts. A candidate change to Coleoid is for the identity check to accept a dropped commit that is already upstream. It had not been built as of 14 December. A safe version would also need to confirm that the dropped commit is still in effect on the exact new base and fall back to full review when it cannot. The study's own check for reverted commits reads commit messages, so it would miss a revert that was not labelled as one.
+One gap is measured but not fixed. Thirteen rebases were identical in effect, but the queue marked them as changed because they dropped commits that had landed separately. They went through full review: 55 sessions, about a fifth of recorded post-skip rebase-review spend, or about a quarter with estimated timeouts. A candidate change to Coleoid is for the identity check to accept a dropped commit that is already upstream. It had not been built as of 14 December. A safe version would also need to confirm that the dropped commit is still in effect on the exact new base and fall back to full review when it cannot. The study's own check for reverted commits reads commit messages, so it would miss a revert that was not labelled as one.
 
 The audit stays at an expected one in ten. That was a decision, not a measurement, and the only two catches in these windows were on changes that had already been approved once. These numbers cannot yet say whether one in ten is too many or too few.
 
@@ -138,15 +141,15 @@ Bucket: NO-GATE. The final text is a measurement write-up about Coleoid's merge 
 | Reviewer | Finding | Severity | Resolution (FIXED: what changed / DECLINED: why, with evidence) |
 |---|---|---|---|
 | Evidence | F1: the four fall-throughs called "really changed" were identical in effect | MUST | FIXED. Re-checked the skip's own ledger for 27 Nov 15:04 to 2 Dec 16:49: 71 skipped, 10 sampled, 6 fully identical and 4 marked changed fell through. The re-measure classes all four as dropping only commits already upstream. The sentence now says so and ties them to the gap. |
-| Evidence | F2: "fifteen" uncosted sessions is wrong for the window | MUST | FIXED. The re-measure reports 18 uncosted sessions (timeouts and errors), 15 after the skip. Text now says that, and gives the totals including estimates ($213.58, $135.31). |
-| Evidence | F3: the volume row used a different baseline | SHOULD | FIXED. Re-measure gives 83.32 a week before the skip, 138.05 after, 24.82 in the first window. Table now shows 83 vs 138; the 25 to 83 to 138 progression is stated in the text. |
-| Evidence | F4: changed-content $69 includes tree-identical rebases | SHOULD | FIXED. The adversarial QA of the re-measure found 3 of 20 rows ($24.11, about $12.50 a week) tree-identical to a clean merge. Stated as an upper bound. |
+| Evidence | F2: "fifteen" uncosted sessions is wrong for the window | MUST | FIXED. The re-measure reports 18 uncosted sessions (timeouts and errors), 15 after the skip. Text now says that, and gives the effect of including estimates. |
+| Evidence | F3: the volume row used a different baseline | SHOULD | FIXED. The re-measure gives the automatic rebase rate before and after the skip, and in the first window, on one baseline; the table and text now use it (as ratios since the 24 December update). |
+| Evidence | F4: the changed-content row includes tree-identical rebases | SHOULD | FIXED. The adversarial QA of the re-measure found 3 of 20 rows (about 18% of that row's spend) tree-identical to a clean merge. Stated as an upper bound. |
 | Evidence | F5: "one in ten" is configured, not measured | SHOULD | FIXED. Confirmed the default rate of 10 and the hash draw on the approved change's commit id in the queue's code; ledger gives 34 sampled of 246 eligible. Both stated. |
 | Evidence | F6: defect table rows overlap | SHOULD | FIXED. Table now has two non-overlapping windows (37 + 237 = 274); the 17 to 24 Nov week and the post-skip reviewed rebases are listed as subsets, and the second defect is placed on a fall-through. |
 | Evidence | F7: "byte-identical" overstates range-diff `=` | SHOULD | FIXED. Defined `=` as patch and message matching with hunk-header line numbers ignored; noted the tree is new. "Byte-identical" removed throughout. |
 | Evidence | F8: severity of the second defect omitted | SHOULD | FIXED. Added the adjudicated severity (low; production caller unaffected; safety claim false for one call site). |
 | Evidence | F9: "does not check the rebase" contradicts the lens brief | SHOULD | FIXED. Confirmed in the two-lens decision that the adversarial lens is briefed on the change's interaction with the base delta. Now stated, and the conclusion is limited to "in these windows". |
-| Evidence | F10: two methods give the 17 to 24 Nov cost | SHOULD | FIXED. $316 / 244 sessions attributed to the earlier measurement; re-measure's $331 / 259 sessions given beside it. |
+| Evidence | F10: two methods give the 17 to 24 Nov cost | SHOULD | FIXED. The earlier measurement's figure (244 sessions) is attributed to it; the re-measure's (259 sessions) is given beside it, both as cost per session since the 24 December update. |
 | Evidence | F11: the 72.0% class is the study's, not the queue's | NIT | FIXED. Now "the stricter literal class (every pair `=`, the rule the skip itself uses)". |
 | Evidence | F12: "a real effect" is a significance claim | NIT | FIXED. Removed. |
 | Evidence | F13: "the only two catches so far" | NIT | FIXED. Now "in these windows". |
@@ -158,11 +161,11 @@ Bucket: NO-GATE. The final text is a measurement write-up about Coleoid's merge 
 | Practitioner | F3: an unchanged edit can break on a new base | MUST | FIXED. Conclusion limited to the two recorded catches. Verified in the queue's code that the full test suite must pass on the rebased tip before the skip is considered; the post says this is the only check left for that failure mode on a skipped rebase. |
 | Practitioner | F4: readable lineage does not settle the audit outcome | MUST | FIXED (claim kept, evidence added). Re-checked: the draw is a fixed hash of the approved change's commit id; that rule was in place from 28 Nov 01:50, before the 29 Nov rebase; this change's draw was 5, and only 0 is sampled. The post now explains the rule and states the change's draw was not selected. |
 | Practitioner | F5: the corrected denominator does not reconcile | MUST | FIXED. Checked the first skip report: its 259 were verdicts (239 from the 17 to 24 Nov week + 20 from ten audit samples), not gates, and excluded fall-throughs. Stated; the gate table now sums to 274. |
-| Practitioner | F6: spend difference presented as savings caused by skipping | MUST | FIXED. Summary now says how weekly spend changed. The post says the table is a before/after comparison and gives the re-measure's separate estimate of avoided spend (212 skips × $2.76 ≈ $303 a week) with its assumption. |
+| Practitioner | F6: spend difference presented as savings caused by skipping | MUST | FIXED. Summary now says how spend changed. The post says the table is a before/after comparison and gives the re-measure's separate estimate of avoided spend (212 skips at $2.76 each, about 1.5 times the recorded post-skip spend) with its assumption. |
 | Practitioner | F7: proposed skip rule lacks a current-base check | MUST | FIXED. Called a candidate change to Coleoid; "not built" dated to 14 December (checked the queue's commit history since 11 December). Added that a safe version must confirm the dropped commit is still in effect on the new base and fall back to review otherwise, and that the study's revert check is message-based. |
 | Practitioner | F8: catch rate needs its selection rule | SHOULD | FIXED. Rate now described as observed under these policies; catches placed by path; added that Wilson assumes independent gates, that rebases of one change share code and audit draw, and that distinct-change counts are not available. |
 | Practitioner | F9: real-defect classifications need engineering evidence | SHOULD | FIXED. One sanitized sentence per defect (what went wrong, why it predated the rebase, how it was confirmed); "real" defined as acted on by a fix commit or decision. |
-| Practitioner | F10: weekly cost rows cannot be added | SHOULD | FIXED. Exact before/after windows given; added a mutually exclusive breakdown of the $202 (the unexplained ~$9.63 is agent-started rebases whose base could not be recovered, $9.34); audit spend described as measured in the post-skip window. |
+| Practitioner | F10: weekly cost rows cannot be added | SHOULD | FIXED. Exact before/after windows given; added a mutually exclusive breakdown of post-skip spend (the small unexplained remainder is agent-started rebases whose base could not be recovered); audit spend described as measured in the post-skip window. |
 | Practitioner | F11: concentration on one branch does not isolate cause of waste | SHOULD | FIXED. Paragraph now ends on the measured result: extra rounds from branch movement are almost all on the shared branch. |
 | Practitioner | F12: lens outcomes straddle a change in lens assignment | SHOULD | FIXED. Checked: the 50 module-interface verdicts equal the 50 three-lens gates on identical rebases (7 + 30 + 8 + 5). Stated; combined-lens verdicts identified as counted under confirmatory. |
 | Practitioner | F13: session, verdict and cost coverage not tied together | SHOULD | FIXED. 244 sessions, 239 verdicts, 5 with no verdict; uncosted sessions counted at $0 in that measurement; the 18 uncosted sessions are scoped to the re-measure window. |
@@ -170,10 +173,10 @@ Bucket: NO-GATE. The final text is a measurement write-up about Coleoid's merge 
 | Privacy | F2: "by hand" suggests a person did the rebases | SHOULD | FIXED. Defined and used "agent-started rebases" throughout. |
 | Privacy | F3: the kill-switch bypass is never said to be fixed | SHOULD | FIXED. Checked: the flagged rebase is not in the development or main branch history; the fix commit is. The post says the flagged version never landed and a fixed version with a reproducing test did. |
 | Privacy | F4: empty "Mattie's note" section and pipeline comment | SHOULD | FIXED. Both removed. |
-| Privacy | F5: the internal $66 correction does nothing for the reader | NIT | FIXED. Shortened to one parenthetical. |
+| Privacy | F5: the internal first-window correction does nothing for the reader | NIT | FIXED. Shortened to one parenthetical. |
 | Privacy | F6: "Nobody..." phrasing | NIT | FIXED. "It had not been built as of 14 December" / "By design, they were not reviewed." |
 | Privacy | F7: byline says "draft" and review state must be true | NIT | FIXED. Byline now says "post", notes the panel check and Claude's revision, and says Mattie has not reviewed it. |
-| Privacy | F8: weekly spend reveals running costs | NIT | No change needed (reviewer requested none). System-wide review spend remains out of the post. |
+| Privacy | F8: weekly spend reveals running costs | NIT | No change needed at the time (reviewer requested none). System-wide review spend remains out of the post. Revisited 24 December: the weekly spend and rate figures are now ratios, shares and per-review costs. |
 
 ### Open questions
 - Distinct-change counts for the 274 gates are not in the record, so the dependence between repeated rebases of one change is described but not measured.
@@ -183,13 +186,13 @@ Bucket: NO-GATE. The final text is a measurement write-up about Coleoid's merge 
 
 ### Edits after the final check
 - R1 (period table, fallback reason): the checker asked to add that the two-lens gate also fell back when the link to the approved version could not be read. Re-checked in the re-measure: of the 7 fallback gates, 5 had an incomplete review on the approved version and 2 had an unreadable link to it. Row 2 now reads "If the approved version's own review was incomplete, or its link to that version could not be read, the gate fell back to all three lenses (7 gates)."
-- R2 (first-window volume): the checker asked for "about 24 a week" instead of 25. Re-checked the first window's gate list: 40 automatic gates (plus 1 agent-started) over 11.565 days is 24.2 automatic rebases a week. The figure of about 25 counted all 41 gates. The text now says "about 24 a week". (Evidence F3's resolution above still cites the 24.82 all-gates figure; the post now uses the automatic-only figure.)
+- R2 (first-window volume): the checker asked for the first-window rebase rate to count automatic gates only. Re-checked the first window's gate list: 40 of its 41 gates were automatic, and the earlier figure had counted all 41. The text now uses the automatic-only rate (given as a ratio since the 24 December update).
 - R3 (audit draw scope): the checker asked to scope "same draw" and "audited every time or never" to the same approved version. Re-checked the queue's code: the draw is a hash of the approved (delivered) commit, so a change that is re-approved at a new commit gets a new draw. The skip paragraph now says "Every rebase of the same approved version gets the same draw." The independence bullet now says "every rebase of the same approved version gets the same audit draw, so an approved version is either audited every time or never."
 
 ### Edits after the final check
 - N1 (post-skip subset, "41 identical rebases"): the checker asked to change "41 identical rebases were still reviewed" to "41 automatic identical rebases were still reviewed", because 5 agent-started identical rebases were also fully reviewed after the skip. Re-checked in the re-measure: after the skip, 41 automatic identical gates were dispatched (34 audit samples, 33 of them completed, and 8 fall-throughs), and the 1 in 41 rate is computed over those alone; a further 5 agent-started identical rebases were also reviewed, 4 of them with all three lenses and 1 with confirmatory and adversarial only, with no failure. The bullet now reads "After the skip went live, 41 automatic identical rebases were still reviewed: 33 completed audit samples and 8 that fell through to full review." The rest of the bullet is unchanged.
 
 ### Edits after the final check
-- C1 (first defect, "agent-started"): the checker asked to correct "1 agent-started" in the defect table and "a gate on an agent-started rebase" in the first defect bullet, because the first defect was on a rebase the queue itself made, re-reviewed separately before automatic re-review existed. Re-checked against the decision that recorded the defect and the first-window measurement: the change landed on the development branch through the queue's own rebase, and only its review gate was started separately, about 4.5 hours before automatic re-review of rebases began. The table cell now reads "37 (36 automatic, 1 re-reviewed before automatic re-review began)". The bullet now begins "The first, in the first window, was on a rebase made by the queue, re-reviewed separately because automatic re-review of rebases began later that day. It was a liveness bug in scheduling code." No count or rate changed. ("Plus 1 agent-started" in the R2 entry above refers to this same gate and is superseded by this correction.)
+- C1 (first defect, "agent-started"): the checker asked to correct "1 agent-started" in the defect table and "a gate on an agent-started rebase" in the first defect bullet, because the first defect was on a rebase the queue itself made, re-reviewed separately before automatic re-review existed. Re-checked against the decision that recorded the defect and the first-window measurement: the change landed on the development branch through the queue's own rebase, and only its review gate was started separately, about 4.5 hours before automatic re-review of rebases began. The table cell now reads "37 (36 automatic, 1 re-reviewed before automatic re-review began)". The bullet now begins "The first, in the first window, was on a rebase made by the queue, re-reviewed separately because automatic re-review of rebases began later that day. It was a liveness bug in scheduling code." No count or rate changed. (The one non-automatic gate of the 41 in the R2 entry above is this same gate.)
 
 - Edit after the final check (coordinating seat, 2026-12-14 22:33 EST): check 4's only finding (N2) applied as the checker worded it. The post now says lens choice for agent-started rebases was "chosen case by case; usually all three" instead of "always got all three lenses", and the N1 line above now says 4 of 5 got all three. No numbers changed.
