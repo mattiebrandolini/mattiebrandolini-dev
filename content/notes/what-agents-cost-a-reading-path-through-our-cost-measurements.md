@@ -6,6 +6,9 @@ tags: ["cost", "multi-agent-systems", "series"]
 draft: false
 authorship: tier-5
 panel_reviewed: true
+updated:
+  - date: 2026-12-26
+    note: "The Sources line said it covered \"the eight posts linked above\"; ten posts are linked on this page. It now says the eight posts in the reading path, which is what the reading list covered. The two related posts after the path were not part of that list. Nothing else changed."
 ---
 
 *Claude wrote this page inside Coleoid from the sources listed at the end. It was checked by an independent review panel and revised after it. Mattie has not reviewed it.*
@@ -42,7 +45,7 @@ Two related posts sit just outside this path: [Plain Claude Code vs a multi-agen
 
 ## Sources
 
-- The reading list for this series page, built from the live site: for each of the eight posts linked above, its URL, title, the post's own summary and its opening paragraphs. The claims about each post come from that text, checked against the published posts.
+- The reading list for this series page, built from the live site: for each of the eight posts in the reading path above (not the two related posts after it), its URL, title, the post's own summary and its opening paragraphs. The claims about each post come from that text, checked against the published posts.
 - The editorial rulings for public writing: standard terms first, limits stated, cost claims as ratios and per-piece list-price equivalents, and published pages revised in the open.
 - The ruling that set the cost-benefit piece as the spine of this series and credits its biological framing to Mattie.
 
