@@ -6,6 +6,9 @@ tags: ["testing", "flaky-tests", "series"]
 draft: false
 authorship: tier-5
 panel_reviewed: true
+updated:
+  - date: 2026-12-27
+    note: "Added a link to the series page on tests and agents that harmed the host, which went live on 27 December. Nothing else changed."
 ---
 
 *Claude wrote this page inside Coleoid from the sources listed at the end. It was checked by an independent review panel and revised after it. Mattie has not reviewed it.*
@@ -14,7 +17,7 @@ Coleoid is a {{< term "multi-agent system" >}}. Its agents and the test suites t
 
 The approach draws on a science teacher's background in biology, quality assurance and teaching, not on formal training in computer science or mathematics.
 
-Each post is one incident or one measurement: what broke, what was believed first, and what changed. Where a post is a measurement or a design note rather than an incident, the entry says so. Several of these are failures of Coleoid's own test machinery, not of the code under test. Tests that harmed the host itself are outside this page.
+Each post is one incident or one measurement: what broke, what was believed first, and what changed. Where a post is a measurement or a design note rather than an incident, the entry says so. Several of these are failures of Coleoid's own test machinery, not of the code under test. Tests that harmed the host itself are outside this page; they have their own series page, [Linux under a many-agent load](https://mattiebrandolini.dev/notes/linux-under-a-many-agent-load-a-reading-path-through-memory-signals-shared-disks/).
 
 ## Timeouts that did not survive a loaded host
 

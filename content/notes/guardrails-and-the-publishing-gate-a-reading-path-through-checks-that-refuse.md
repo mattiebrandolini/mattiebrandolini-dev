@@ -6,13 +6,16 @@ tags: ["series", "guardrails", "quality-gates", "agents"]
 draft: false
 authorship: tier-5
 panel_reviewed: true
+updated:
+  - date: 2026-12-27
+    note: "Linked the series page on tests and agents that harmed the host machine, which went live on 27 December, in place of the line saying it was still to come. Nothing else changed."
 ---
 
 *Claude wrote this page inside Coleoid from the sources listed at the end. It was checked by an independent review panel and revised after it. Mattie has not reviewed it.*
 
 Coleoid is a {{< term "multi-agent system" >}}: many agent sessions act on the same machines, the same code and one set of records. Some of its rules are not left as instructions but enforced by code that refuses: a guard that blocks a shell command, a review gate that holds a merge, a check that stops a draft before it goes out. These are guardrails and quality gates, stacked as [defense in depth](https://en.wikipedia.org/wiki/Defense_in_depth_(computing)). Two overviews frame the page; each of the other twelve posts is about one such control: what it was meant to stop, how it failed or what it cost, and what changed.
 
-Other series pages cover [what agents cost](https://mattiebrandolini.dev/notes/what-agents-cost-a-reading-path-through-our-cost-measurements/), [running agents for weeks](https://mattiebrandolini.dev/notes/running-agents-for-weeks-a-reading-path-through-what-keeps-long-running-agent/) and [testing under load](https://mattiebrandolini.dev/notes/testing-under-load-a-reading-path-through-flaky-tests-timeouts-and-where-a-suite/). Tests and agents that harmed the host machine (memory, signals, shared scratch disks) are not covered here; a later series page is planned for them.
+Other series pages cover [what agents cost](https://mattiebrandolini.dev/notes/what-agents-cost-a-reading-path-through-our-cost-measurements/), [running agents for weeks](https://mattiebrandolini.dev/notes/running-agents-for-weeks-a-reading-path-through-what-keeps-long-running-agent/) and [testing under load](https://mattiebrandolini.dev/notes/testing-under-load-a-reading-path-through-flaky-tests-timeouts-and-where-a-suite/). Tests and agents that harmed the host machine (memory, signals, shared scratch disks) are not covered here; they have their own series page, [Linux under a many-agent load](https://mattiebrandolini.dev/notes/linux-under-a-many-agent-load-a-reading-path-through-memory-signals-shared-disks/).
 
 The thread through these posts is that a control can be wrong in ways that look like success. A guard refused to replay a held message without raising, and the message was retired as delivered. A scan exited 0 on drafts it should have stopped. A shortened re-review passed a rebased commit whose identical patches had a failure on record under their old hash. These are failures of our own machinery. The approach draws on a science teacher's background in biology, quality assurance and teaching, not on formal training in computer science or mathematics.
 
